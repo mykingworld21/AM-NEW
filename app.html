@@ -76,7 +76,7 @@ section.w{padding-top:28px;padding-bottom:8px}
 .core button:active{background:var(--hline)}
 .core .t{font-size:16.5px;line-height:1.28;font-weight:620;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .core .m{font-size:14px;color:var(--onsoft);margin-top:3px}
-.core .m i{white-space:nowrap;display:inline-block;font-style:normal;font-weight:640;color:#d9d0ff;margin-left:10px}
+.core .m i{white-space:nowrap;display:inline-block;font-style:normal;font-weight:640;color:#d9d0ff}.core .m u{text-decoration:none;margin-right:12px}
 .core .more .t{color:var(--mint)}
 .hero .cap{font-size:13.5px;color:var(--onsoft);margin-top:14px}
 /* bits */
@@ -187,6 +187,8 @@ ul.d li{position:relative;padding:7px 0 7px 20px}ul.d li:before{content:"";posit
 .menu .row svg{width:25px;height:25px;fill:none;stroke:var(--link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .menu .row .b small{display:block;font-size:14px;font-weight:420;color:var(--soft)}
 @media(min-width:620px){.figs,.sm{grid-template-columns:repeat(4,minmax(0,1fr))}.hm button{height:74px}}
+#top h1,#net{white-space:nowrap}
+@media(max-width:380px){#top h1{font-size:18px}#net{padding-left:9px;font-size:13.5px}}
 @media(max-width:345px){.sm{grid-template-columns:minmax(0,1fr)}.sm .h{min-height:0}#top{padding-left:14px}#top h1{font-size:17px}#top .up{font-size:12.5px}#top .ib{width:40px}#net{padding-left:9px;font-size:13px}#nav button{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:3s!important}}
 </style>
@@ -300,7 +302,7 @@ var PAGE = {
     var f = keyFigures(), acts = arr(D.activities), left = todo(), hi = left.filter(function (a) { return a.priority === 'high'; });
     return H`<div class="hero"><div class="w"><p class="say">${D.summary && D.summary.headline}</p>
       <div class="core" id="core"><svg class="k" aria-hidden="true"></svg>
-      ${top.map(function (r) { return H`<button data-do="risk" data-id="${r.id}" data-s="${r.score}" aria-label="${r.title}, score ${r.score} of 25"><span class="t">${r.title}</span><span class="m">${[r.category, r.trend === 'new' ? '' : trend(r)].filter(Boolean).join(', ')}${anyOld(r) ? H` <i>${r.older ? 'Older data' : 'Some older data'}</i>` : ''}</span></button>`; })}
+      ${top.map(function (r) { return H`<button data-do="risk" data-id="${r.id}" data-s="${r.score}" aria-label="${r.title}, score ${r.score} of 25"><span class="t">${r.title}</span><span class="m"><u>${[r.category, r.trend === 'new' ? '' : trend(r)].filter(Boolean).join(', ')}</u>${anyOld(r) ? H` <i>${r.older ? 'Older data' : 'Some older data'}</i>` : ''}</span></button>`; })}
       ${rest.length ? H`<button class="more" data-do="tab" data-id="risks" data-rest="${rest.map(function (r) { return r.score; }).join(',')}"><span class="t">See ${many(rest.length, 'more risk')}</span></button>` : ''}</div>
       <p class="cap">The top five risks, scored out of 25. A thicker layer is a higher score.</p></div></div>
       ${arr(D.whatsNew).length ? H`<section class="w"><h2>What's new</h2>${D.whatsNew.slice(0, 5).map(function (n) { return H`<div class="item"><div class="meta" style="margin:0">${day(n.date)}</div><h3>${n.title}</h3><p>${n.detail}</p>${arr(n.riskIds).length < 4 ? riskChips(n.riskIds) : ''}</div>`; })}</section>` : ''}
@@ -552,4 +554,4 @@ try {
 </body>
 </html>
 
-<!--AMPL-SIG {"fmt": "AMPL-LAYOUT-1", "version": 2, "issued": "2026-12-25T00:06:49+05:30", "minShell": 1, "sig": "MEUCIDa86GqIFmWzjDn5vO9XYQ21597Vr2PeZCnnb3vlZLrbAiEAmRoQW/hQDHkOnAfZVnLstj3tHKJBPyRY5RWVRDaV2yY="}-->
+<!--AMPL-SIG {"fmt": "AMPL-LAYOUT-1", "version": 3, "issued": "2026-12-25T00:29:39+05:30", "minShell": 1, "sig": "MEUCIAykUSHViAQ+JNDt+YNbwOtNotoXCsMDXjuA6F+6tLEtAiEA221Y6qHjrc40E8qxwCPHq0j3UJCm1nLy3xC9to19pAU="}-->
